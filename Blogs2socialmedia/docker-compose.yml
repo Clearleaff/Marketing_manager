@@ -1,4 +1,3 @@
-
 services:
   n8n:
     image: n8nio/n8n:latest
@@ -26,8 +25,35 @@ services:
       - EXECUTIONS_DATA_PRUNE=true
       - EXECUTIONS_DATA_MAX_AGE=168
 
+      # ── Allow $env access inside workflow Code/Expression nodes ──
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=${N8N_BLOCK_ENV_ACCESS_IN_NODE:-false}
+
       # ── Gemini API key (used by Google Gemini Chat Model node) ──
       - N8N_GEMINI_API_KEY=${N8N_GEMINI_API_KEY:-}
+
+      # ── Platform Live Feature Flags ───────────────────────
+      - LIVE_LINKEDIN=${LIVE_LINKEDIN:-true}
+      - LIVE_FACEBOOK=${LIVE_FACEBOOK:-false}
+      - LIVE_INSTAGRAM=${LIVE_INSTAGRAM:-false}
+      - LIVE_TWITTER=${LIVE_TWITTER:-false}
+
+      # ── Social Media Accounts & Secrets ───────────────────
+      - LINKEDIN_USERNAME=${LINKEDIN_USERNAME:-}
+      - LINKEDIN_AUTHOR=${LINKEDIN_AUTHOR:-}
+      - FB_PAGE_ID=${FB_PAGE_ID:-}
+      - FB_ACCESS_TOKEN=${FB_ACCESS_TOKEN:-}
+      - IG_USER_ID=${IG_USER_ID:-}
+      - IG_ACCESS_TOKEN=${IG_ACCESS_TOKEN:-}
+      - TWITTER_USERNAME=${TWITTER_USERNAME:-}
+      - TWITTER_CLIENT_ID=${TWITTER_CLIENT_ID:-}
+      - TWITTER_CLIENT_SECRET=${TWITTER_CLIENT_SECRET:-}
+      - TWITTER_BEARER_TOKEN=${TWITTER_BEARER_TOKEN:-}
+      - GOOGLE_SHEET_ID=${GOOGLE_SHEET_ID:-}
+
+      # ── Gmail Notification ────────────────────────────────
+      - GMAIL_TO=${GMAIL_TO:-kchahar7204@gmail.com}
+      - GMAIL_CLIENT_ID=${GMAIL_CLIENT_ID:-}
+      - GMAIL_CLIENT_SECRET=${GMAIL_CLIENT_SECRET:-}
 
     volumes:
       # Persistent named volume – Docker creates it automatically
